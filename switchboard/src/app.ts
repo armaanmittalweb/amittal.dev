@@ -23,6 +23,8 @@ export interface Bindings {
   FARMSAATHI?: Fetcher
   /** Service binding to the Game Night Worker at games.amittal.dev (admin stats only). */
   GAMES?: Fetcher
+  /** The Chaotic Tails test copy (Worker games-preprod), for the console's Occasions page. */
+  GAMES_PREPROD?: Fetcher
   /** Comma-separated ids of the services that are deployed and should be checked. The admin can override it (settings.live). */
   LIVE?: string
   /** The admin dashboard's static files (admin-ui/dist). */
@@ -37,6 +39,8 @@ export interface Bindings {
   ADMIN_PASSWORD_HASH?: string
   SESSION_SECRET?: string
   INTERNAL_KEY?: string
+  /** The test copy's own key (the same secret set as INTERNAL_KEY on games-preprod). */
+  INTERNAL_KEY_PREPROD?: string
   CF_API_TOKEN?: string
   CF_ACCOUNT_ID?: string
   NEON_API_KEY?: string

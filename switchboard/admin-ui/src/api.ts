@@ -185,6 +185,21 @@ export interface SiteConfig {
   blocked?: { vid: string; name: string; note: string; at: number }[]
   updated: number
 }
+// Occasions (games repo src/look.ts): the site dressed up for a while (New Year first), through /api/ct/look.
+export type LookPart = 'fall' | 'logo' | 'countdown' | 'hats' | 'numbers' | 'line'
+export type LookFall = 'snow' | 'confetti' | 'both'
+export interface LookConfig {
+  id: string; mode: 'auto' | 'on' | 'off'; from: number | null; until: number | null
+  off: LookPart[]; fall: LookFall; line: string; target: number; updated: number
+}
+export interface Occasion {
+  id: string; name: string; what: string; parts: Partial<Record<LookPart, string>>
+  from: number; until: number; fall: LookFall; line: string; target: number; moment: number | null
+}
+/** /internal/site with the occasions: the saved look, the list, and whether it shows now. */
+export interface LookReply { look?: LookConfig; occasions?: Occasion[]; lookNow?: { on: boolean; from: number | null; until: number | null }; updated: number }
+export type LookSite = 'live' | 'test'
+
 /** The live strip (games repo src/analytics.ts liveNow), asked for every few seconds. */
 export interface LiveNow {
   now: number; today: string
@@ -273,6 +288,8 @@ export const api = {
   person: (vid: string) => call<Person>(`/api/ct/person/${vid}`),
   personAct: (vid: string, a: 'test' | 'untest' | 'block' | 'unblock', extra: { name?: string; note?: string } = {}) => post<Person>(`/api/ct/person/${vid}`, { a, ...extra }),
   broadcast: (msg: Msg) => post<{ sent: number; rooms: number }>('/api/ct/broadcast', msg),
+  look: (site: LookSite) => call<LookReply>(`/api/ct/look?site=${site}`),
+  setLook: (site: LookSite, look: Partial<LookConfig>) => post<LookReply>(`/api/ct/look?site=${site}`, { look }),
   customs: () => call<{ site: string; rooms: CustomRow[]; games?: { id: string; name: string; min: number; max: number }[] }>('/api/ct/custom'),
   customMake: (body: { code?: string; custom: Partial<CustomSettings>; switches: RoomSwitches }) => post<{ code: string; key: string; site: string; custom: CustomSettings }>('/api/ct/custom', body),
   customDrop: (code: string) => post<{ ok: true }>('/api/ct/custom', { a: 'drop', code }),

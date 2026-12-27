@@ -109,7 +109,7 @@ code { font: 500 0.8125rem/1.4 ui-monospace, 'Cascadia Mono', Menlo, monospace; 
 .d-feed li time { color: var(--muted); font-size: 0.8125rem; white-space: nowrap; }
 .d-top-gap { flex: 1; }
 .d-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
-.d-seg button { min-height: 32px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 9px; background: none; color: var(--text2); font-weight: 600; cursor: pointer; }
+.d-seg button { white-space: nowrap; min-height: 32px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 9px; background: none; color: var(--text2); font-weight: 600; cursor: pointer; }
 .d-seg button:hover { color: var(--text); }
 .d-seg button.is-on { background: var(--text); color: var(--bg); }
 .d-icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--card); cursor: pointer; flex: none; }

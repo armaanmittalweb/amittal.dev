@@ -47,12 +47,16 @@ function fromDashboard(c: Context<Env>) {
  * Asks the games Worker (Chaotic Tails) over its binding and answers with what it said, status and all. Unlike
  * callInternal, an error's own words are kept: the console shows them as they are.
  */
-async function passGames(c: Context<Env>, path: string, method = 'GET', body?: unknown) {
-  const g = c.env.GAMES
-  if (!g || !c.env.INTERNAL_KEY) return c.json({ error: 'The games service binding or INTERNAL_KEY is not set' }, 502)
+async function passGames(c: Context<Env>, path: string, method = 'GET', body?: unknown, site?: string) {
+  // The test copy (games-preprod.amittal.dev) has its own binding and key: the Occasions page can try a look there
+  // before the live site gets it.
+  const test = site === 'test'
+  const g = test ? c.env.GAMES_PREPROD : c.env.GAMES
+  const key = test ? c.env.INTERNAL_KEY_PREPROD : c.env.INTERNAL_KEY
+  if (!g || !key) return c.json({ error: test ? 'The test copy is not connected yet (GAMES_PREPROD binding or INTERNAL_KEY_PREPROD)' : 'The games service binding or INTERNAL_KEY is not set' }, 502)
   try {
     const res = await g.fetch(`https://games.internal${path}`, {
-      method, headers: { 'x-internal-key': c.env.INTERNAL_KEY, ...(body === undefined ? {} : { 'content-type': 'application/json' }) },
+      method, headers: { 'x-internal-key': key, ...(body === undefined ? {} : { 'content-type': 'application/json' }) },
       body: body === undefined ? undefined : JSON.stringify(body),
     })
     const text = await res.text()
@@ -263,6 +267,13 @@ export function createAdmin(deps: AdminDeps) {
   // Custom rooms (games repo src/custom.ts): the list, a new one ({ code?, custom, switches }) or one taken off the list
   // ({ a: 'drop', code }). Changing an open room's settings goes through /api/ct/room/:code with { a: 'custom' }.
   app.get('/api/ct/custom', c => passGames(c, '/internal/custom'))
+  // Occasions (games repo src/look.ts): the site dressed up for New Year and the like. ?site=test is the test copy.
+  app.get('/api/ct/look', c => passGames(c, '/internal/site', 'GET', undefined, c.req.query('site')))
+  app.post('/api/ct/look', async c => {
+    const body = (await c.req.json().catch(() => null)) as { look?: unknown } | null
+    if (!body || !body.look || typeof body.look !== 'object') return c.json({ error: 'Could not read that' }, 400)
+    return passGames(c, '/internal/site', 'POST', { look: body.look }, c.req.query('site'))
+  })
   app.post('/api/ct/custom', async c => {
     const body = await c.req.json().catch(() => null)
     if (!body || typeof body !== 'object' || Array.isArray(body)) return c.json({ error: 'Could not read that' }, 400)

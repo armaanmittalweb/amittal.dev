@@ -24,7 +24,7 @@
     "NEON_PROJECTS": "edusched:solitary-river-84073411,openingos:autumn-dust-23522001",
     "VERCEL_TEAM_ID": "team_SH0KbKBooKdzfxZQtQJNnLyk"
   },
-  // Secrets (wrangler secret put): ADMIN_PASSWORD_HASH, SESSION_SECRET, INTERNAL_KEY, and optionally
+  // Secrets (wrangler secret put): ADMIN_PASSWORD_HASH, SESSION_SECRET, INTERNAL_KEY, and optionally INTERNAL_KEY_PREPROD,
   // CF_API_TOKEN, NEON_API_KEY, VERCEL_TOKEN, NTFY_TOPIC. See README.
   "d1_databases": [{ "binding": "DB", "database_name": "switchboard", "database_id": "a0add2ce-78e3-4f86-a548-6785d6e388ab" }],
   // The project Workers, reached without leaving Cloudflare (health checks, /edusched/*, admin stats).
@@ -33,7 +33,9 @@
     { "binding": "OPENINGOS", "service": "openingos-sync" },
     { "binding": "SAFESPACE", "service": "safespace-api" },
     { "binding": "FARMSAATHI", "service": "farmsaathi-api" },
-    { "binding": "GAMES", "service": "games" }
+    { "binding": "GAMES", "service": "games" },
+    // Chaotic Tails' test copy, for trying an occasion's look before the live site (console Occasions page).
+    { "binding": "GAMES_PREPROD", "service": "games-preprod" }
   ],
   "ratelimits": [
     { "name": "HIT_LIMITER", "namespace_id": "4201", "simple": { "limit": 120, "period": 60 } },
