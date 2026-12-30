@@ -606,3 +606,50 @@ summary.d-icon-btn { position: relative; list-style: none; }
 .d-links { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .d-links li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--line2); border-radius: 12px; }
 .d-links code { font-size: 0.8125rem; }
+
+/* ---------- Occasions: the year's calendar (OccasionsPage.tsx) ---------- */
+.oc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.oc-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.oc-filters input[type="search"] { min-height: 38px; padding: 7px 12px; border-radius: 12px; border: 1px solid var(--line2); background: var(--card2); color: var(--text); font-size: 0.9375rem; min-width: 200px; }
+.oc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.oc-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 4px; border-top: 1px solid var(--line); }
+.oc-row:first-child { border-top: 0; }
+.oc-row.is-open { background: var(--card2); border-radius: 14px; padding: 12px; }
+.oc-logo { width: 56px; height: 56px; color: var(--text); }
+.oc-logo svg { width: 100%; height: 100%; overflow: visible; }
+.oc-main { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.oc-name { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; }
+.oc-when { color: var(--text2); font-size: 0.875rem; }
+.oc-line { color: var(--muted); font-size: 0.8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oc-tag { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: var(--card2); color: var(--text2); border: 1px solid var(--line2); }
+.oc-tag.is-showing { background: var(--good); color: #fff; border-color: transparent; }
+.oc-tag.is-next { background: color-mix(in srgb, var(--warn) 22%, transparent); color: var(--text); }
+.oc-tag.is-off, .oc-tag.is-past { opacity: 0.75; }
+.oc-tag.lv-big { background: #ffc83d; color: #15161a; border-color: transparent; }
+.oc-tag.lv-day { background: #ff8a6e; color: #15161a; border-color: transparent; }
+.oc-tag.lv-season { background: #8fd0ff; color: #15161a; border-color: transparent; }
+.oc-tag.lv-moment { background: #5fe0b8; color: #15161a; border-color: transparent; }
+.oc-tag.lv-quiet { background: #c9ccd4; color: #15161a; border-color: transparent; }
+.oc-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.oc-ed { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 18px; padding: 8px 2px 4px; }
+.oc-sec { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.oc-sec > h3 { margin: 0; font-size: 0.9375rem; }
+.oc-sec > p { margin: -6px 0 0; color: var(--muted); font-size: 0.8125rem; }
+.oc-grid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.oc-costumes { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.oc-costumes button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border-radius: 12px; border: 1px solid var(--line2); background: var(--card); color: var(--text2); font-size: 0.6875rem; line-height: 1.2; cursor: pointer; min-height: 44px; }
+.oc-costumes button.is-on { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); color: var(--text); }
+.oc-costumes svg { width: 48px; height: 48px; overflow: visible; color: var(--text); }
+.oc-states { display: flex; flex-wrap: wrap; gap: 6px; }
+.oc-states button { min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line2); background: var(--card); color: var(--text2); font-size: 0.8125rem; cursor: pointer; }
+.oc-states button.is-on { background: var(--text); color: var(--bg); border-color: transparent; }
+.oc-days { display: flex; flex-direction: column; gap: 8px; }
+.oc-day { display: grid; grid-template-columns: 96px 54px minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: center; gap: 8px; }
+.oc-day input[type="color"] { width: 54px; height: 40px; padding: 2px; border-radius: 10px; border: 1px solid var(--line2); background: var(--card2); }
+.oc-day input[type="text"] { min-height: 40px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line2); background: var(--card2); color: var(--text); font-size: 0.875rem; }
+.oc-day span { font-size: 0.8125rem; color: var(--text2); }
+.oc-swatch { display: inline-flex; align-items: center; gap: 8px; }
+.oc-swatch input[type="color"] { width: 54px; height: 42px; padding: 2px; border-radius: 10px; border: 1px solid var(--line2); background: var(--card2); }
+.oc-save { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0 4px; background: var(--card2); }
+.oc-pause { display: flex; align-items: center; gap: 12px; }
+@media (max-width: 720px) { .oc-row { grid-template-columns: 44px minmax(0, 1fr); } .oc-logo { width: 44px; height: 44px; } .oc-acts { grid-column: 1 / -1; justify-content: flex-start; } .oc-day { grid-template-columns: 1fr 54px; } .oc-day input[type="text"] { grid-column: 1 / -1; } }

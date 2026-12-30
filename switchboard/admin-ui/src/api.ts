@@ -185,19 +185,36 @@ export interface SiteConfig {
   blocked?: { vid: string; name: string; note: string; at: number }[]
   updated: number
 }
-// Occasions (games repo src/look.ts): the site dressed up for a while (New Year first), through /api/ct/look.
-export type LookPart = 'fall' | 'logo' | 'countdown' | 'hats' | 'numbers' | 'line'
-export type LookFall = 'snow' | 'confetti' | 'both'
-export interface LookConfig {
-  id: string; mode: 'auto' | 'on' | 'off'; from: number | null; until: number | null
-  off: LookPart[]; fall: LookFall; line: string; target: number; updated: number
+// Occasions (games repo src/look.ts and src/content/occasions.ts): the year's calendar of looks, through /api/ct/look.
+export type LookLevel = 'big' | 'day' | 'season' | 'moment' | 'quiet'
+export type LookPart = 'line' | 'logo' | 'chip' | 'accent' | 'countdown' | 'fall' | 'sky' | 'hang' | 'dress' | 'pattern' | 'hats' | 'numbers'
+export interface LookPacks { draw?: string[]; imposter?: string[]; codewords?: string[]; mostlikely?: string[]; mindmeld?: string[] }
+export interface LookDay { accent?: string; chip?: string; line?: string }
+/** How an occasion looks and what it adds: every field the console can change. */
+export interface LookStyle {
+  name: string; level: LookLevel; what?: string; line: string; chip?: string; till?: string; done?: string
+  costume?: string; fall?: string; sky?: string; hang?: string; dress?: string; pattern?: string; hats?: string
+  accent?: string; target?: number; regions?: string[]; elsewhere?: 'all' | 'light' | 'none'; regionLines?: { codes: string[]; line: string }[]
+  days?: LookDay[]; weekends?: boolean; weekdays?: boolean; scope?: 'site' | 'chess'; fools?: boolean; parade?: boolean
+  yearTag?: boolean; minor?: boolean; packs?: LookPacks; favicon?: string
 }
-export interface Occasion {
-  id: string; name: string; what: string; parts: Partial<Record<LookPart, string>>
-  from: number; until: number; fall: LookFall; line: string; target: number; moment: number | null
+/** A change to a built-in occasion: any of its fields, its own dates, off. */
+export interface LookEdit extends Partial<LookStyle> { mode?: 'auto' | 'on' | 'off'; from?: number | null; until?: number | null; moment?: number | null; off?: LookPart[] }
+/** An occasion made here. */
+export interface LookCustom extends LookEdit { id: string; name: string; level: LookLevel; line: string; from: number; until: number }
+export interface LookConfig { v: 2; pause: boolean; edits: Record<string, LookEdit>; custom: LookCustom[]; updated: number }
+/** One occasion as the site has it now: its look with the changes made here, its built-in look, its dates. */
+export interface OccasionRow {
+  id: string; builtIn: boolean; edited: boolean; mode: 'auto' | 'on' | 'off'; from: number | null; until: number | null; moment: number | null; off: LookPart[]
+  style: LookStyle; base: LookStyle; baseFrom: number | null; baseUntil: number | null; baseMoment: number | null
+  status: 'showing' | 'under' | 'next' | 'past' | 'off' | 'paused' | 'quiet'
 }
-/** /internal/site with the occasions: the saved look, the list, and whether it shows now. */
-export interface LookReply { look?: LookConfig; occasions?: Occasion[]; lookNow?: { on: boolean; from: number | null; until: number | null }; updated: number }
+export interface LookChoices {
+  levels: LookLevel[]; falls: string[]; skies: string[]; hangs: string[]; dresses: string[]; patterns: string[]; hats: string[]; elsewhere: string[]
+  targets: number[]; parts: LookPart[]; packs: (keyof LookPacks)[]; costumes: { id: string; name: string; svg: string }[]; regions: [string, string][]
+}
+/** /internal/site with the occasions: the saved calendar changes, every occasion, and what each field can be. */
+export interface LookReply { look?: LookConfig; occasions?: { list: OccasionRow[]; showing: string | null; quiet: boolean }; lookChoices?: LookChoices; updated: number }
 export type LookSite = 'live' | 'test'
 
 /** The live strip (games repo src/analytics.ts liveNow), asked for every few seconds. */
@@ -289,7 +306,7 @@ export const api = {
   personAct: (vid: string, a: 'test' | 'untest' | 'block' | 'unblock', extra: { name?: string; note?: string } = {}) => post<Person>(`/api/ct/person/${vid}`, { a, ...extra }),
   broadcast: (msg: Msg) => post<{ sent: number; rooms: number }>('/api/ct/broadcast', msg),
   look: (site: LookSite) => call<LookReply>(`/api/ct/look?site=${site}`),
-  setLook: (site: LookSite, look: Partial<LookConfig>) => post<LookReply>(`/api/ct/look?site=${site}`, { look }),
+  setLook: (site: LookSite, look: LookConfig) => post<LookReply>(`/api/ct/look?site=${site}`, { look }),
   customs: () => call<{ site: string; rooms: CustomRow[]; games?: { id: string; name: string; min: number; max: number }[] }>('/api/ct/custom'),
   customMake: (body: { code?: string; custom: Partial<CustomSettings>; switches: RoomSwitches }) => post<{ code: string; key: string; site: string; custom: CustomSettings }>('/api/ct/custom', body),
   customDrop: (code: string) => post<{ ok: true }>('/api/ct/custom', { a: 'drop', code }),
