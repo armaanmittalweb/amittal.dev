@@ -187,7 +187,7 @@ export interface SiteConfig {
 }
 // Occasions (games repo src/look.ts and src/content/occasions.ts): the year's calendar of looks, through /api/ct/look.
 export type LookLevel = 'big' | 'day' | 'season' | 'moment' | 'quiet'
-export type LookPart = 'line' | 'logo' | 'chip' | 'accent' | 'countdown' | 'fall' | 'sky' | 'hang' | 'dress' | 'pattern' | 'hats' | 'numbers'
+export type LookPart = 'line' | 'logo' | 'chip' | 'accent' | 'countdown' | 'fall' | 'sky' | 'hang' | 'dress' | 'pattern' | 'hats' | 'numbers' | 'play'
 export interface LookPacks { draw?: string[]; imposter?: string[]; codewords?: string[]; mostlikely?: string[]; mindmeld?: string[] }
 export interface LookDay { accent?: string; chip?: string; line?: string }
 /** How an occasion looks and what it adds: every field the console can change. */
@@ -199,6 +199,8 @@ export interface LookStyle {
   yearTag?: boolean; minor?: boolean; packs?: LookPacks; favicon?: string
   /** Games that first come out on its first day. */
   launches?: string[]
+  /** A game the home page offers to start while it is on ("Start Secret Santa"); '' for none. */
+  play?: string
   /** Its own game night while it is on. */
   night?: { label: string; what?: string; games: string[]; configs?: Record<string, Record<string, string | number>> }
 }

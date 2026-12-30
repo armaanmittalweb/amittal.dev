@@ -23,7 +23,7 @@ const LEVELS: Record<string, [string, string]> = {
 const STATUS: Record<OccasionRow['status'], string> = { showing: 'Showing now', under: 'On, under another', next: 'Coming', past: 'Over', off: 'Off', paused: 'Paused', quiet: 'On (quiet day)' }
 const PARTS: Record<LookPart, string> = {
   line: 'Home page line', logo: 'Logo costume and tab icon', chip: 'Sticker by the line', accent: 'Its colour', countdown: 'Countdown and fireworks', fall: 'Falling things',
-  sky: 'Kites', hang: 'Hanging from the top bar', dress: 'On the cards (colour, diyas)', pattern: 'Rangoli or pookalam', hats: 'What the critters wear', numbers: 'The number game',
+  sky: 'Kites', hang: 'Hanging from the top bar', dress: 'On the cards (colour, diyas)', pattern: 'Rangoli or pookalam', hats: 'What the critters wear', numbers: 'The number game', play: 'Its game on the home page',
 }
 const NAMES: Record<string, Record<string, string>> = {
   fall: { none: 'Nothing', snow: 'Snow', confetti: 'Confetti', both: 'Snow and confetti', hearts: 'Hearts', petals: 'Marigold petals', rain: 'Rain and puddles' },
@@ -36,7 +36,7 @@ const NAMES: Record<string, Record<string, string>> = {
 const PACKS: Record<string, string> = { draw: 'Draw & Guess words', imposter: 'Imposter pairs (word / other word)', codewords: 'Code Words words', mostlikely: 'Most Likely To prompts', mindmeld: 'Mind Meld prompts' }
 const C_PATH = 'M238 196C214 168 128 172 118 252C108 332 192 360 238 320'
 const T_PATH = 'M310 110V318C310 384 384 396 404 346C420 306 372 290 360 320C346 356 406 386 460 336M262 200H368'
-const STYLE_KEYS: (keyof LookStyle)[] = ['name', 'level', 'what', 'line', 'chip', 'till', 'done', 'costume', 'fall', 'sky', 'hang', 'dress', 'pattern', 'hats', 'accent', 'target', 'regions', 'elsewhere', 'regionLines', 'days', 'weekends', 'weekdays', 'scope', 'fools', 'parade', 'yearTag', 'minor', 'packs', 'launches', 'night']
+const STYLE_KEYS: (keyof LookStyle)[] = ['name', 'level', 'what', 'line', 'chip', 'till', 'done', 'costume', 'fall', 'sky', 'hang', 'dress', 'pattern', 'hats', 'accent', 'target', 'regions', 'elsewhere', 'regionLines', 'days', 'weekends', 'weekdays', 'scope', 'fools', 'parade', 'yearTag', 'minor', 'packs', 'launches', 'play', 'night']
 
 const DAY = 86_400_000
 const IST = 5.5 * 3_600_000
@@ -345,6 +345,13 @@ function Editor({ row, choices, busy, url, siteLabel, onSave, onClose, onReset, 
         <div class="oc-states" role="group" aria-label="Games it brings out">
           {choices.games.map(([id, name]) => { const on = !!st.launches?.includes(id); return <button key={id} type="button" class={on ? 'is-on' : ''} aria-pressed={on} onClick={() => set({ launches: on ? (st.launches ?? []).filter(x => x !== id) : [...(st.launches ?? []), id] })}>{name}</button> })}
         </div>
+        <label class="d-field"><span>A game to start from the home page, under Start a game night</span>
+          <select value={st.play ?? ''} onChange={e => set({ play: (e.currentTarget as HTMLSelectElement).value })}>
+            <option value="">None</option>
+            <option value="critters">Which critter are you? (the quiz)</option>
+            {choices.games.map(([id, name]) => <option key={id} value={id}>Start {name}</option>)}
+          </select>
+        </label>
       </details>}
 
       <details class="oc-sec">
