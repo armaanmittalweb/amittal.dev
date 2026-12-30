@@ -330,7 +330,7 @@ function Editor({ row, choices, busy, url, siteLabel, onSave, onClose, onReset, 
       </details>
 
       {!!choices.games?.length && <details class="oc-sec">
-        <summary><b>Its game night, and games it brings out</b> {st.night?.games?.length ? `(${st.night.label})` : ''}</summary>
+        <summary><b>Its games: the night, new games, the home page button</b> {st.night?.games?.length ? `(${st.night.label})` : ''}</summary>
         <p class="d-fine">A game night of its own shows first among the themed nights while it is on, with its words mixed into the games. Games it brings out stay hidden until its first day, then stay.</p>
         <div class="oc-grid2">
           <label class="d-field"><span>Night's name</span><input value={st.night?.label ?? ''} maxLength={40} placeholder="Holi night" onInput={e => set({ night: { ...(st.night ?? { games: [] }), label: val(e) } })} /></label>
