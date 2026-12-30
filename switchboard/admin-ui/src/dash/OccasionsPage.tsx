@@ -36,7 +36,7 @@ const NAMES: Record<string, Record<string, string>> = {
 const PACKS: Record<string, string> = { draw: 'Draw & Guess words', imposter: 'Imposter pairs (word / other word)', codewords: 'Code Words words', mostlikely: 'Most Likely To prompts', mindmeld: 'Mind Meld prompts' }
 const C_PATH = 'M238 196C214 168 128 172 118 252C108 332 192 360 238 320'
 const T_PATH = 'M310 110V318C310 384 384 396 404 346C420 306 372 290 360 320C346 356 406 386 460 336M262 200H368'
-const STYLE_KEYS: (keyof LookStyle)[] = ['name', 'level', 'what', 'line', 'chip', 'till', 'done', 'costume', 'fall', 'sky', 'hang', 'dress', 'pattern', 'hats', 'accent', 'target', 'regions', 'elsewhere', 'regionLines', 'days', 'weekends', 'weekdays', 'scope', 'fools', 'parade', 'yearTag', 'minor', 'packs']
+const STYLE_KEYS: (keyof LookStyle)[] = ['name', 'level', 'what', 'line', 'chip', 'till', 'done', 'costume', 'fall', 'sky', 'hang', 'dress', 'pattern', 'hats', 'accent', 'target', 'regions', 'elsewhere', 'regionLines', 'days', 'weekends', 'weekdays', 'scope', 'fools', 'parade', 'yearTag', 'minor', 'packs', 'launches', 'night']
 
 const DAY = 86_400_000
 const IST = 5.5 * 3_600_000
@@ -328,6 +328,24 @@ function Editor({ row, choices, busy, url, siteLabel, onSave, onClose, onReset, 
           {choices.parts.map(p => <li key={p}><span>{PARTS[p]}</span><Toggle on={!off.includes(p)} label={PARTS[p]} onChange={v => setOff(v ? off.filter(x => x !== p) : [...off, p])} /></li>)}
         </ul>
       </details>
+
+      {!!choices.games?.length && <details class="oc-sec">
+        <summary><b>Its game night, and games it brings out</b> {st.night?.games?.length ? `(${st.night.label})` : ''}</summary>
+        <p class="d-fine">A game night of its own shows first among the themed nights while it is on, with its words mixed into the games. Games it brings out stay hidden until its first day, then stay.</p>
+        <div class="oc-grid2">
+          <label class="d-field"><span>Night's name</span><input value={st.night?.label ?? ''} maxLength={40} placeholder="Holi night" onInput={e => set({ night: { ...(st.night ?? { games: [] }), label: val(e) } })} /></label>
+          <label class="d-field"><span>What it is, in a line</span><input value={st.night?.what ?? ''} maxLength={200} onInput={e => set({ night: { ...(st.night ?? { label: '', games: [] }), what: val(e) } })} /></label>
+        </div>
+        <span class="d-fine" style="margin:0">Its games, in order (tap to add or take out):</span>
+        <div class="oc-states" role="group" aria-label="The night's games">
+          {choices.games.map(([id, name]) => { const list = st.night?.games ?? []; const at = list.indexOf(id); return <button key={id} type="button" class={at >= 0 ? 'is-on' : ''} aria-pressed={at >= 0} onClick={() => set({ night: { ...(st.night ?? { label: '' }), games: at >= 0 ? list.filter(x => x !== id) : [...list, id] } })}>{at >= 0 ? `${at + 1}. ` : ''}{name}</button> })}
+        </div>
+        {!!st.night?.games?.length && <button type="button" class="d-link" style="align-self:flex-start" onClick={() => set({ night: undefined })}>No game night</button>}
+        <span class="d-fine" style="margin:0">Games it brings out:</span>
+        <div class="oc-states" role="group" aria-label="Games it brings out">
+          {choices.games.map(([id, name]) => { const on = !!st.launches?.includes(id); return <button key={id} type="button" class={on ? 'is-on' : ''} aria-pressed={on} onClick={() => set({ launches: on ? (st.launches ?? []).filter(x => x !== id) : [...(st.launches ?? []), id] })}>{name}</button> })}
+        </div>
+      </details>}
 
       <details class="oc-sec">
         <summary><b>Words in the games</b></summary>

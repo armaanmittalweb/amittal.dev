@@ -197,6 +197,10 @@ export interface LookStyle {
   accent?: string; target?: number; regions?: string[]; elsewhere?: 'all' | 'light' | 'none'; regionLines?: { codes: string[]; line: string }[]
   days?: LookDay[]; weekends?: boolean; weekdays?: boolean; scope?: 'site' | 'chess'; fools?: boolean; parade?: boolean
   yearTag?: boolean; minor?: boolean; packs?: LookPacks; favicon?: string
+  /** Games that first come out on its first day. */
+  launches?: string[]
+  /** Its own game night while it is on. */
+  night?: { label: string; what?: string; games: string[]; configs?: Record<string, Record<string, string | number>> }
 }
 /** A change to a built-in occasion: any of its fields, its own dates, off. */
 export interface LookEdit extends Partial<LookStyle> { mode?: 'auto' | 'on' | 'off'; from?: number | null; until?: number | null; moment?: number | null; off?: LookPart[] }
@@ -212,6 +216,7 @@ export interface OccasionRow {
 export interface LookChoices {
   levels: LookLevel[]; falls: string[]; skies: string[]; hangs: string[]; dresses: string[]; patterns: string[]; hats: string[]; elsewhere: string[]
   targets: number[]; parts: LookPart[]; packs: (keyof LookPacks)[]; costumes: { id: string; name: string; svg: string }[]; regions: [string, string][]
+  games?: [string, string][]
 }
 /** /internal/site with the occasions: the saved calendar changes, every occasion, and what each field can be. */
 export interface LookReply { look?: LookConfig; occasions?: { list: OccasionRow[]; showing: string | null; quiet: boolean }; lookChoices?: LookChoices; updated: number }
